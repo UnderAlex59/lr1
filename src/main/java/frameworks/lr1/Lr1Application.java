@@ -10,7 +10,7 @@ import tasks.*;
 @AutoConfiguration
 public class Lr1Application {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		SpringApplication.run(Lr1Application.class, args);
 		AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(Config.class);
 
@@ -117,7 +117,40 @@ public class Lr1Application {
         primaryExample.doSomething();
         System.out.println("");
 
+        /** Задание 22 */
+        System.out.println("Задание 21");
+        JavaConfigBeanReciver javaConfigBeanReciver = context.getBean(JavaConfigBeanReciver.class);
+        javaConfigBeanReciver.useJavaConfigBean1();
+        javaConfigBeanReciver.useJavaConfigBean2();
+        System.out.println("");
 
+        /** Задание 24 */
+        System.out.println("Задание 24");
+        AService aService = context.getBean(AService.class);
+        BService bService = context.getBean(BService.class);
+        aService.useBService();
+        bService.useAService();
+        System.out.println("");
+
+        /** Задание 25 уже сделано */
+
+        /** Задание 26 */
+        System.out.println("Задание 26");
+        CacheableExample cacheableExample = context.getBean(CacheableExample.class);
+        System.out.println(cacheableExample.getResult());
+        System.out.println("Повторно вызываем кэшированное значение (расчета не происходит)");
+        System.out.println(cacheableExample.getResult());
+        System.out.println(cacheableExample.getResult());
+        System.out.println(cacheableExample.getResult());
+        // Как-то сложно( Вот в скале можно просто lazy val написать)))
+        System.out.println("");
+
+        /** Задание 27 */
+        System.out.println("Задание 27");
+        TestAsync testAsync = context.getBean(TestAsync.class);
+        testAsync.runTask1();
+        testAsync.runTask2();
+        System.out.println("");
 
 
 		context.close();
